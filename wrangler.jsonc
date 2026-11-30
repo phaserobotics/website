@@ -1,16 +1,29 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "phase-robotics-website",
+  // Handles the early-access form at /api/access; everything else is static.
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
   "workers_dev": false,
   "preview_urls": true,
   // Required by `wrangler preview` (the branch build command). Assets and
-  // compatibility settings are inherited from the top level.
-  "previews": {},
+  // compatibility settings are inherited from the top level; bindings are not,
+  // so previews get their own database and test requests stay out of the real one.
+  "previews": {
+    "d1_databases": [{ "binding": "DB", "database_name": "phase-robotics-access-preview", "database_id": "3c1e3103-41c7-4a09-9a9c-0750cdf9cc3c" }]
+  },
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   },
+  // Early-access requests.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "phase-robotics-access", "database_id": "fbb4eab9-7d29-4521-b2c5-d687222e1a53" }
+  ],
+  // At most 5 form submissions a minute from one address.
+  "ratelimits": [{ "name": "ACCESS_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
   "routes": [
     { "pattern": "phaserobotics.cc", "custom_domain": true },
     { "pattern": "www.phaserobotics.cc", "custom_domain": true }

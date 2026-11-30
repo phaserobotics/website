@@ -55,6 +55,34 @@ npm run build
 directory as Worker assets (see `wrangler.jsonc`); pushes to a branch get a
 preview deployment, and `npm run deploy` builds and deploys by hand.
 
+## Early access form
+
+The form in the footer (`components/access-form.tsx`) posts to `/api/access`,
+handled by the Worker in `worker/index.ts`. Each request is saved to the
+`access_requests` table of the D1 database `phase-robotics-access`; the table is
+created on first use. Preview deployments use a separate database.
+
+`npm run dev` serves only the static pages, so the form has nothing to post to
+there. To try the form locally, build and run the Worker, which uses a local
+database:
+
+```bash
+npm run build && npm run preview
+```
+
+To read the requests:
+
+```bash
+npx wrangler d1 execute phase-robotics-access --remote --command "SELECT * FROM access_requests ORDER BY id DESC"
+```
+
+To be notified of each request in Slack, store an incoming-webhook URL as the
+secret `NOTIFY_WEBHOOK_URL`:
+
+```bash
+npx wrangler secret put NOTIFY_WEBHOOK_URL
+```
+
 To add another shadcn/ui component:
 
 ```bash
