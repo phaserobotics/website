@@ -2,9 +2,9 @@
 // early-access form (POST /api/access) and hands everything else to the
 // static assets in dist/.
 //
-// Requests are stored in the D1 database bound as DB. If the secret
-// NOTIFY_WEBHOOK_URL is set (a Slack incoming-webhook URL), each new request is
-// also posted there.
+// Requests are stored in the D1 database bound as DB. Where the EMAIL binding
+// exists (production), each new request is also emailed to the founders, with
+// reply-to set to the person who sent it.
 
 // The few pieces of the Workers runtime this file uses, declared here so the
 // project needs no extra type package.
@@ -19,11 +19,23 @@ interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> }
   DB: D1
   ACCESS_LIMITER?: { limit(options: { key: string }): Promise<{ success: boolean }> }
-  NOTIFY_WEBHOOK_URL?: string
+  EMAIL?: { send(message: EmailMessage): Promise<{ messageId: string }> }
+}
+interface EmailMessage {
+  to: string
+  from: { email: string; name: string }
+  replyTo: { email: string; name: string }
+  subject: string
+  text: string
 }
 interface Context {
   waitUntil(promise: Promise<unknown>): void
 }
+
+// Where notifications go, and the address they come from. The sender must be on
+// a domain set up for Cloudflare Email Sending.
+const NOTIFY_TO = 'founders@phaserobotics.cc'
+const NOTIFY_FROM = { email: 'requests@notify.phaserobotics.cc', name: 'Phase Robotics website' }
 
 const MAX_BODY_BYTES = 10_000
 const LIMITS = { name: 120, email: 200, company: 160, message: 2000 }
@@ -117,14 +129,27 @@ async function handleAccess(request: Request, env: Env, ctx: Context) {
     return json({ error: 'We could not save your request. Please email us instead.' }, 500)
   }
 
-  if (env.NOTIFY_WEBHOOK_URL) {
-    const text = `New early access request\n*${name}* (${email}), ${company}${country ? `, ${country}` : ''}\n${message}`
+  // The request is already saved, so a failed email only gets logged.
+  if (env.EMAIL) {
+    const text = [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Company: ${company}`,
+      `Country: ${country ?? 'unknown'}`,
+      '',
+      message,
+      '',
+      'Reply to this email to answer them directly.',
+    ].join('\n')
     ctx.waitUntil(
-      fetch(env.NOTIFY_WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ text }),
-      }).catch((error) => console.error('Could not send notification', error)),
+      env.EMAIL.send({
+        to: NOTIFY_TO,
+        from: NOTIFY_FROM,
+        replyTo: { email, name },
+        // Line breaks are not allowed in a subject.
+        subject: `Early access request: ${name}, ${company}`.replace(/[\r\n]+/g, ' '),
+        text,
+      }).catch((error) => console.error('Could not send notification email', error)),
     )
   }
 

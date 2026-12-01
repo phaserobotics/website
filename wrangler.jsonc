@@ -22,6 +22,9 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "phase-robotics-access", "database_id": "fbb4eab9-7d29-4521-b2c5-d687222e1a53" }
   ],
+  // Emails each request to the founders. Not declared for previews, so test
+  // requests there send nothing.
+  "send_email": [{ "name": "EMAIL", "destination_address": "founders@phaserobotics.cc" }],
   // At most 5 form submissions a minute from one address.
   "ratelimits": [{ "name": "ACCESS_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
   "routes": [
