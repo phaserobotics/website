@@ -9,7 +9,7 @@
 //
 // Favicons are not touched here: the mark has not changed, so the existing
 // files in branding/favicon and public/ stay as they are.
-import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'fs'
 import path from 'path'
 import { createRequire } from 'module'
 import { fileURLToPath } from 'url'
@@ -230,6 +230,15 @@ await render(avatar('dark'), 1024, 1024, 'social/avatar-dark-1024.png')
 await render(avatar('colour'), 1024, 1024, 'social/avatar-colour-1024.png')
 await render(avatar('colour-light'), 1024, 1024, 'social/avatar-colour-light-1024.png')
 await render(ogImage(), 1200, 630, 'social/og-image-1200x630.png')
-if (!ONLY || 'og-image'.includes(ONLY)) copyFileSync(path.join(OUT, 'social/og-image-1200x630.png'), path.join(ROOT, 'public/og-image.png'))
+// The site's share image is a JPEG: the PNG is ~750 KB, and some apps (WhatsApp)
+// skip preview images much over 300 KB.
+if (!ONLY || 'og-image'.includes(ONLY)) {
+  const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 })
+  await page.setContent(ogImage())
+  await page.evaluate(() => document.fonts.ready)
+  await page.screenshot({ path: path.join(ROOT, 'public/og-image.jpg'), type: 'jpeg', quality: 85 })
+  await page.close()
+  console.log('wrote public/og-image.jpg')
+}
 
 await browser.close()
