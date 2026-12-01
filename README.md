@@ -76,12 +76,9 @@ To read the requests:
 npx wrangler d1 execute phase-robotics-access --remote --command "SELECT * FROM access_requests ORDER BY id DESC"
 ```
 
-To be notified of each request in Slack, store an incoming-webhook URL as the
-secret `NOTIFY_WEBHOOK_URL`:
-
-```bash
-npx wrangler secret put NOTIFY_WEBHOOK_URL
-```
+The live site also emails each request to `founders@phaserobotics.cc` through
+Cloudflare Email Sending, from `requests@notify.phaserobotics.cc`, with reply-to
+set to the person who sent it. Previews and local runs do not send real email.
 
 To add another shadcn/ui component:
 
