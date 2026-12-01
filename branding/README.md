@@ -97,7 +97,7 @@ branding/
 │   ├── banner-linkedin-1584x396{,-dark}.png           personal profile banner
 │   ├── banner-linkedin-company-1128x191{,-dark}.png   company page cover
 │   ├── banner-x-1500x500{,-dark}.png
-│   └── og-image-1200x630.png                copied to public/og-image.png
+│   └── og-image-1200x630.png                also rendered as public/og-image.jpg
 ├── explorations/rounded-glider/             earlier logo variants (A was adopted)
 └── tools/
     ├── mark.mjs                             canonical logo path (MARK_D)
@@ -128,5 +128,5 @@ node branding/tools/generate.mjs
 
 `--only=<name>` re-renders just the matching files, for example
 `node branding/tools/generate.mjs --only=banner`. The script also copies the
-social card to `public/og-image.png`. If you change the mark, paste the new
+social card to `public/og-image.jpg` (a JPEG, so share previews stay small). If you change the mark, paste the new
 `MARK_D` into `components/glider-logo.tsx` and `public/glider.svg` as well.

@@ -52,14 +52,14 @@ export const metadata: Metadata = {
     url: '/',
     title: 'Phase Robotics | Bringing Small, Precise Actuators to the US',
     description: DESCRIPTION,
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Phase Robotics. Bringing small, precise actuators to the US.' }],
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Phase Robotics. Bringing small, precise actuators to the US.' }],
     locale: 'en_US',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Phase Robotics | Bringing Small, Precise Actuators to the US',
     description: DESCRIPTION,
-    images: ['/og-image.png'],
+    images: ['/og-image.jpg'],
   },
 }
 
@@ -82,7 +82,7 @@ const STRUCTURED_DATA = {
       alternateName: 'Phase',
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/icon-512.png`,
-      image: `${SITE_URL}/og-image.png`,
+      image: `${SITE_URL}/og-image.jpg`,
       email: 'founders@phaserobotics.cc',
       description: DESCRIPTION,
       knowsAbout: ['Robotics', 'Robotic actuators', 'Brushless DC motors', 'Servo motors', 'Robot hands', 'Dexterous manipulation', 'Motor manufacturing'],
