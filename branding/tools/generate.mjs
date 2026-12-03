@@ -7,8 +7,7 @@
 //   npm i --no-save playwright && npx playwright install chromium
 //   node branding/tools/generate.mjs [--only=<substring>]   e.g. --only=banner
 //
-// Favicons are not touched here: the mark has not changed, so the existing
-// files in branding/favicon and public/ stay as they are.
+// Favicons are made by branding/tools/favicons.mjs, not here.
 import { mkdirSync, readFileSync, writeFileSync } from 'fs'
 import path from 'path'
 import { createRequire } from 'module'
