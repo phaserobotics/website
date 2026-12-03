@@ -89,7 +89,7 @@ branding/
 │       ├── glider-{black,white}-1024.png            transparent
 │       ├── glider-tile-*-1024.png                   opaque tiles
 │       └── lockup-{black,white}-2376w.png           transparent
-├── favicon/                                 unchanged; the mark is the same
+├── favicon/                                 transparent tab icons (tools/favicons.mjs)
 ├── colors/      palette.css · palette.json · palette.png
 ├── typography/  typography.md · type-specimen.png
 ├── social/
@@ -101,7 +101,8 @@ branding/
 ├── explorations/rounded-glider/             earlier logo variants (A was adopted)
 └── tools/
     ├── mark.mjs                             canonical logo path (MARK_D)
-    ├── generate.mjs                         regenerates everything above
+    ├── generate.mjs                         regenerates everything above but favicons
+    ├── favicons.mjs                         regenerates the transparent favicons
     └── rounded-glider.mjs                   regenerates the explorations
 ```
 
